@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2> Election Results</h2>
+    <table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Candidate</th>
+      <th>Votes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in candidates %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>{{ c.votes }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+    <h3 class="text-primary mt-2">{{ election.title }}</h3>
+
+    {% if winner %}
+        <div class="alert alert-success mt-4">
+            <strong>Winner:</strong> {{ winner.name }} 
+            <br>
+            <small>Total Votes: {{ winner.total_votes }}</small>
+        </div>
+    {% else %}
+        <div class="alert alert-warning mt-4">
+            No votes have been cast yet.
+        </div>
+    {% endif %}
+
+    <table class="table table-bordered mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>Candidate</th>
+                <th>Total Votes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for candidate in candidates %}
+            <tr {% if winner and candidate.id == winner.id %}class="table-success"{% endif %}>
+                <td>{{ candidate.name }}</td>
+                <td>{{ candidate.total_votes }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'election_detail' election.id %}" class="btn btn-secondary mt-3">
+        ← Back to Election
+    </a>
+</div>
+{% endblock %}

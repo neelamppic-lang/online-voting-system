@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center">{{ election.title }}</h1>
+    <p class="text-center text-muted">{{ election.description }}</p>
+
+    <hr>
+
+    {% if election.is_open %}
+        <h3 class="mt-4 mb-3 text-center"> Candidates</h3>
+        <div class="row">
+            {% for candidate in election.candidates.all %}
+                <div class="col-md-4 mb-4">
+                    <div class="card" style="margin:10px;"></div>
+                    <div class="card shadow-lg border-0">
+                        {% if candidate.photo %}
+                            <img src="{{ candidate.photo.url }}" class="card-img-top" alt="{{ candidate.name }}" style="height: 250px; object-fit: cover;">
+                        {% else %}
+                            <img src="{% static 'images/default_candidate.jpg' %}" class="card-img-top" alt="No Photo" style="height: 250px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-center">{{ candidate.name }}</h5>
+                            <p class="card-text">{{ candidate.manifesto|default:"No manifesto provided." }}</p>
+                            
+                            <form method="post" action="{% url 'cast_vote' election.pk %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="candidate_id" value="{{ candidate.id }}">
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-success">Vote for {{ candidate.name }}</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-warning text-center">
+            <strong>This election is not open for voting right now.</strong>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+

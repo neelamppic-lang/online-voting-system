@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Available Elections</h3>
+<ul class="list-group">
+  {% for election in elections %}
+  <li class="list-group-item">
+    <a href="{% url 'election_detail' election.id %}">
+      {{ election.title }} ({{ election.start_time|date:"d M Y" }})
+    </a>
+  </li>
+  {% empty %}
+  <li class="list-group-item">No elections available</li>
+  {% endfor %}
+</ul>
+{% endblock %}

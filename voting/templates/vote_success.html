@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- ✅ Auto redirect after 3 seconds -->
+<script>
+    setTimeout(function() {
+        window.location.href = "{% url 'election_list' %}";
+    }, 3000);  // Redirect after 1 hore
+</script>
+
+<!-- ✅ Centered success message card -->
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="text-center bg-white shadow-lg p-5 rounded-4" style="max-width: 600px;">
+        
+        <!-- ✅ Success heading -->
+        <h2 class="text-success fw-bold mb-3">✅ Vote Recorded Successfully!</h2>
+
+        <!-- ✅ Success message -->
+        <p class="fs-5 mt-3">
+            Thank you, <strong>{{ user.username }}</strong>! <br>
+            Your vote for <strong>{{ candidate.name }}</strong> in 
+            <em>{{ election.title }}</em> has been recorded.
+        </p>
+
+        <!-- ✅ Success image -->
+        <img src="{% static 'images/vote_success.png' %}" 
+             alt="Vote Success" 
+             class="img-fluid mt-3"
+             style="max-width: 250px;">
+
+        <!-- ✅ Buttons -->
+        <div class="mt-4">
+            <a href="{% url 'election_detail' election.id %}" class="btn btn-outline-primary me-2">
+                ← Back to Election
+            </a>
+            <a href="{% url 'election_list' %}" class="btn btn-primary">
+                🗳 View All Elections
+            </a>
+        </div>
+
+        <!-- ✅ Redirect message -->
+        <p class="text-muted mt-4 small">
+            Redirecting to elections list<span class="loading-dots"></span>
+        </p>
+
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Election Results: {{ election.title }}</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Candidate</th>
+        <th>Votes</th>
+    </tr>
+    {% for candidate in candidates %}
+    <tr>
+        <td>{{ candidate.name }}</td>
+        <td>{{ candidate.vote_set.count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'election_list' %}">Back to Elections</a>
+{% endblock %}
+
